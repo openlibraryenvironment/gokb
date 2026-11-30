@@ -163,9 +163,9 @@ class PackageSourceUpdateService {
             pkg_source.save(flush: true)
 
             if ( isFtpTransfer ) {
-              log.debug("Start FTP Update from Source " + pkg_source )
-              ftpUrlParts["complete"] = src_url.toString()
-              file_info = fetchKbartFileFromFTPServer(tmp_file, pkg_source, ftpUrlParts, restrictSize)
+                log.debug("Start FTP Update from Source " + pkg_source )
+                ftpUrlParts["complete"] = src_url.toString()
+                file_info = fetchKbartFileFromFTPServer(tmp_file, pkg_source, ftpUrlParts, restrictSize)
             }
             else { // start not-FTP
 
@@ -315,34 +315,34 @@ class PackageSourceUpdateService {
     if (datafile_id) {
       if (job) {
         result = TSVIngestionService.updatePackage(pid,
-                datafile_id,
-                title_ns_id,
-                async,
-                false,
-                user,
-                preferred_group,
-                dryRun,
-                skipInvalid,
-                deleteMissing,
-                job,
-                title_ns_serial_id,
-                title_ns_mono_id)
+                                                    datafile_id,
+                                                    title_ns_id,
+                                                    async,
+                                                    false,
+                                                    user,
+                                                    preferred_group,
+                                                    dryRun,
+                                                    skipInvalid,
+                                                    deleteMissing,
+                                                    job,
+                                                    title_ns_serial_id,
+                                                    title_ns_mono_id)
       }
       else {
         Job update_job = concurrencyManagerService.createJob { Job j ->
           TSVIngestionService.updatePackage(pid,
-                  datafile_id,
-                  title_ns_id,
-                  async,
-                  false,
-                  user,
-                  preferred_group,
-                  dryRun,
-                  skipInvalid,
-                  deleteMissing,
-                  j,
-                  title_ns_serial_id,
-                  title_ns_mono_id)
+                                            datafile_id,
+                                            title_ns_id,
+                                            async,
+                                            false,
+                                            user,
+                                            preferred_group,
+                                            dryRun,
+                                            skipInvalid,
+                                            deleteMissing,
+                                            j,
+                                            title_ns_serial_id,
+                                            title_ns_mono_id)
         }
 
         if (preferred_group) {
@@ -682,7 +682,7 @@ class PackageSourceUpdateService {
                                               where c.type = :ct
                                               and c.fromComponent.id = :pkg
                                               order by c.dateCreated desc''',
-            [ct: type_fa, pkg: pkgId])
+                                              [ct: type_fa, pkg: pkgId])
 
     return (ordered_combos.size() == 0 || ordered_combos[0] != datafileId)
   }
@@ -693,30 +693,30 @@ class PackageSourceUpdateService {
 
     if (job) {
       job_map = [
-              uuid        : (job_uuid),
-              description : (job.description),
-              resultObject: (result as JSON).toString(),
-              type        : (job.type),
-              statusText  : (result.result),
-              ownerId     : (job.ownerId),
-              groupId     : (job.groupId),
-              startTime   : (job.startTime),
-              endTime     : (new Date()),
-              linkedItemId: (job.linkedItem?.id)
+          uuid        : (job_uuid),
+          description : (job.description),
+          resultObject: (result as JSON).toString(),
+          type        : (job.type),
+          statusText  : (result.result),
+          ownerId     : (job.ownerId),
+          groupId     : (job.groupId),
+          startTime   : (job.startTime),
+          endTime     : (new Date()),
+          linkedItemId: (job.linkedItem?.id)
       ]
     }
     else {
       job_map = [
-              uuid        : (job_uuid),
-              description : ("KBART Source ingest (${pkg.name})".toString()),
-              resultObject: (result as JSON).toString(),
-              type        : (dryRun ? RefdataCategory.lookup('Job.Type', 'KBARTSourceIngestDryRun') : RefdataCategory.lookup('Job.Type', 'KBARTSourceIngest')),
-              statusText  : (result.result),
-              ownerId     : (ownerId),
-              groupId     : (groupId),
-              startTime   : (startTime),
-              endTime     : (new Date()),
-              linkedItemId: (pkg.id)
+          uuid        : (job_uuid),
+          description : ("KBART Source ingest (${pkg.name})".toString()),
+          resultObject: (result as JSON).toString(),
+          type        : (dryRun ? RefdataCategory.lookup('Job.Type', 'KBARTSourceIngestDryRun') : RefdataCategory.lookup('Job.Type', 'KBARTSourceIngest')),
+          statusText  : (result.result),
+          ownerId     : (ownerId),
+          groupId     : (groupId),
+          startTime   : (startTime),
+          endTime     : (new Date()),
+          linkedItemId: (pkg.id)
       ]
     }
 
@@ -733,13 +733,13 @@ class PackageSourceUpdateService {
     }
 
     def info_map = [
-            uuid: job_map.uuid,
-            groupId: job_map.groupId,
-            linkedItemId: pkg.id,
-            linkedItemName: pkg.name,
-            startTime: job_map.startTime,
-            endTime: job_map.endTime,
-            messageCode: result.messageCode
+        uuid: job_map.uuid,
+        groupId: job_map.groupId,
+        linkedItemId: pkg.id,
+        linkedItemName: pkg.name,
+        startTime: job_map.startTime,
+        endTime: job_map.endTime,
+        messageCode: result.messageCode
     ]
 
     return info_map
@@ -747,116 +747,116 @@ class PackageSourceUpdateService {
 
   def fetchKbartFileFromFTPServer (File tmp_file, Source source, def urlParts, boolean restrictSize = true) {
 
-    def result = [content_mime_type: null, file_name: null]
-    Long max_length = 20971520L // 1024 * 1024 * 20
+      def result = [content_mime_type: null, file_name: null]
+      Long max_length = 20971520L // 1024 * 1024 * 20
 
-    FTPClient ftp = new FTPClient()
-    FTPClientConfig config = new FTPClientConfig()
+      FTPClient ftp = new FTPClient()
+      FTPClientConfig config = new FTPClientConfig()
 
-    String username = source.getWebEndpoint().getEpUsername()
-    String password = source.getWebEndpoint().getEpPassword()
+      String username = source.getWebEndpoint().getEpUsername()
+      String password = source.getWebEndpoint().getEpPassword()
 
-    String hostname = urlParts.hostname
-    String directory = urlParts.directory
-    String filename = urlParts.filename
-    String foundFileName = null
-    FTPFile foundFile = null
-    boolean isUrlWithDate = false
+      String hostname = urlParts.hostname
+      String directory = urlParts.directory
+      String filename = urlParts.filename
+      String foundFileName = null
+      FTPFile foundFile = null
+      boolean isUrlWithDate = false
 
-    if (extractDateFromUrl(urlParts.complete)) {
-      // in case of date mask, the pattern in the filename is already replaced by the actual date
-      String[] parts = urlParts.complete.split("/")
-      filename = parts[parts.length - 1]
-      isUrlWithDate = true
-    }
-
-    try {
-      // for integration test purpose
-      if (Environment.current == Environment.TEST) {
-        ftp.connect(hostname, 12345)
+      if (extractDateFromUrl(urlParts.complete)) {
+        // in case of date mask, the pattern in the filename is already replaced by the actual date
+        String[] parts = urlParts.complete.split("/")
+        filename = parts[parts.length - 1]
+        isUrlWithDate = true
       }
-      else {
-        ftp.connect(hostname)
-      }
-      ftp.enterLocalPassiveMode()
-      def loggedIn = ftp.login(username, password)
 
-      if (ftp.isConnected()) {
-
-        ftp.changeWorkingDirectory(directory)
-        List files
-
-        if(isUrlWithDate) {
-
-          def dateMaskMatch = (filename =~ VARIABLE_DATE_ENDING_PLACEHOLDER_PATTERN)
-          String matchedDate = dateMaskMatch[0][1]
-          String fixFilenamePart = filename.substring(0, filename.indexOf(matchedDate))
-
-          files = ftp.listFiles().toList()
-          List unorderedRes = files.stream().filter(f ->
-                  f.name =~ VARIABLE_DATE_ENDING_PLACEHOLDER_PATTERN && f.name.startsWith(fixFilenamePart))
-                  .collect(Collectors.toList())
-          List res = unorderedRes.sort((f1, f2) -> f1.getName().compareTo(f2.getName()))
-
-          // file with latest date is the last in list res
-          if(res.size() > 0) {
-            foundFile = res.get(res.size() - 1)
-            foundFileName = foundFile.name
-          }
+      try {
+        // for integration test purpose
+        if (Environment.current == Environment.TEST) {
+          ftp.connect(hostname, 12345)
         }
         else {
-          files = ftp.listFiles(filename).toList()
-          if(files.size() > 0) {
-            foundFile = files.get(0)
-            foundFileName = filename
+          ftp.connect(hostname)
+        }
+        ftp.enterLocalPassiveMode()
+        def loggedIn = ftp.login(username, password)
+
+        if (ftp.isConnected()) {
+
+          ftp.changeWorkingDirectory(directory)
+          List files
+
+          if(isUrlWithDate) {
+
+            def dateMaskMatch = (filename =~ VARIABLE_DATE_ENDING_PLACEHOLDER_PATTERN)
+            String matchedDate = dateMaskMatch[0][1]
+            String fixFilenamePart = filename.substring(0, filename.indexOf(matchedDate))
+
+            files = ftp.listFiles().toList()
+            List unorderedRes = files.stream().filter(f ->
+                    f.name =~ VARIABLE_DATE_ENDING_PLACEHOLDER_PATTERN && f.name.startsWith(fixFilenamePart))
+                    .collect(Collectors.toList())
+            List res = unorderedRes.sort((f1, f2) -> f1.getName().compareTo(f2.getName()))
+
+            // file with latest date is the last in list res
+            if(res.size() > 0) {
+              foundFile = res.get(res.size() - 1)
+              foundFileName = foundFile.name
+            }
           }
+          else {
+            files = ftp.listFiles(filename).toList()
+            if(files.size() > 0) {
+              foundFile = files.get(0)
+              foundFileName = filename
+            }
+          }
+
+
+          if(foundFile){
+
+            Long foundFileSize = foundFile.getSize()
+            if(foundFileSize > max_length && restrictSize){
+              result.fileSizeError = true
+              result.result = 'ERROR'
+              result.messageCode = 'kbart.errors.url.fileSize'
+              result.message = "The attached KBART file is too big! Files bigger than 20 MB have to be authorized manually by an administrator."
+
+              tmp_file.delete()
+
+              return result
+            }
+
+            result.file_name = foundFileName
+
+            InputStream is = ftp.retrieveFileStream(foundFileName)
+            OutputStream outStream = new FileOutputStream(tmp_file)
+
+            byte[] buffer = new byte[1024];
+            for (int length; (length = is.read(buffer)) != -1; ) {
+              outStream.write(buffer, 0, length);
+            }
+
+            outStream.close()
+
+          }
+          else {
+            // no filename --> handled in calling method
+
+          }
+
+          ftp.logout()
+          ftp.disconnect()
         }
 
+      } catch (Exception e) {
+        log.error("Fehler bei FTP-Verbindung ", e)
 
-        if(foundFile){
-
-          Long foundFileSize = foundFile.getSize()
-          if(foundFileSize > max_length && restrictSize){
-            result.fileSizeError = true
-            result.result = 'ERROR'
-            result.messageCode = 'kbart.errors.url.fileSize'
-            result.message = "The attached KBART file is too big! Files bigger than 20 MB have to be authorized manually by an administrator."
-
-            tmp_file.delete()
-
-            return result
-          }
-
-          result.file_name = foundFileName
-
-          InputStream is = ftp.retrieveFileStream(foundFileName)
-          OutputStream outStream = new FileOutputStream(tmp_file)
-
-          byte[] buffer = new byte[1024];
-          for (int length; (length = is.read(buffer)) != -1; ) {
-            outStream.write(buffer, 0, length);
-          }
-
-          outStream.close()
-
-        }
-        else {
-          // no filename --> handled in calling method
-
-        }
-
-        ftp.logout()
-        ftp.disconnect()
       }
 
-    } catch (Exception e) {
-      log.error("Fehler bei FTP-Verbindung ", e)
+      return result
 
     }
-
-    return result
-
-  }
 
 
 }
