@@ -1,41 +1,72 @@
 databaseChangeLog = {
     // Changes after last merge from g5_master
 
-    // changeSet(author: "horn (generated)", id: "1790176327340-12") {
-    //     createTable(tableName: "scheduled_job_control") {
-    //         column(autoIncrement: "true", name: "id", type: "BIGINT") {
-    //             constraints(nullable: "false", primaryKey: "true", primaryKeyName: "scheduled_job_controlPK")
-    //         }
+    changeSet(author: "horn (generated)", id: "1790176327340-12") {
+        preConditions(onFail: 'MARK_RAN') {
+            not {
+                tableExists(tableName: 'scheduled_job_control')
+            }
+        }
 
-    //         column(name: "version", type: "BIGINT")
+        createTable(tableName: "scheduled_job_control") {
+            column(autoIncrement: "true", name: "id", type: "BIGINT") {
+                constraints(nullable: "false", primaryKey: "true", primaryKeyName: "scheduled_job_controlPK")
+            }
 
-    //         column(name: "last_end", type: "TIMESTAMP WITHOUT TIME ZONE")
+            column(name: "version", type: "BIGINT")
 
-    //         column(name: "last_start_complete", type: "TIMESTAMP WITHOUT TIME ZONE")
+            column(name: "last_end", type: "TIMESTAMP WITHOUT TIME ZONE")
 
-    //         column(name: "last_end_complete", type: "TIMESTAMP WITHOUT TIME ZONE")
+            column(name: "last_start_complete", type: "TIMESTAMP WITHOUT TIME ZONE")
 
-    //         column(name: "last_start", type: "TIMESTAMP WITHOUT TIME ZONE")
+            column(name: "last_end_complete", type: "TIMESTAMP WITHOUT TIME ZONE")
 
-    //         column(name: "job_type_id", type: "BIGINT")
-    //     }
-    // }
+            column(name: "last_start", type: "TIMESTAMP WITHOUT TIME ZONE")
 
-    // changeSet(author: "horn (generated)", id: "1790176327340-81") {
-    //     addForeignKeyConstraint(baseColumnNames: "job_type_id", baseTableName: "scheduled_job_control", constraintName: "FKek6dhfe48uxwpm3bnspq57g1x", deferrable: "false", initiallyDeferred: "false", referencedColumnNames: "rdv_id", referencedTableName: "refdata_value", validate: "true")
-    // }
+            column(name: "job_type_id", type: "BIGINT")
+        }
+    }
 
-    // changeSet(author: "horn (generated)", id: "1790176327340-21") {
-    //     addColumn(tableName: "source") {
-    //         column(name: "last_import_file_date", type: "date")
-    //     }
-    // }
+    changeSet(author: "horn (generated)", id: "1790176327340-81") {
+        preConditions(onFail: 'MARK_RAN') {
+            not {
+                foreignKeyConstraintExists(foreignKeyName: "FKek6dhfe48uxwpm3bnspq57g1x", foreignKeyTableName: "scheduled_job_control")
+            }
+        }
 
-    // changeSet(author: "horn (generated)", id: "1790176327340-66") {
-    //     createIndex(indexName: "tcs_owner_idx", tableName: "tippcoverage_statement") {
-    //         column(name: "owner_id")
-    //     }
-    // }
+        addForeignKeyConstraint(baseColumnNames: "job_type_id",
+                baseTableName: "scheduled_job_control",
+                constraintName: "FKek6dhfe48uxwpm3bnspq57g1x",
+                deferrable: "false",
+                initiallyDeferred: "false",
+                referencedColumnNames: "rdv_id",
+                referencedTableName: "refdata_value",
+                validate: "true")
+    }
+
+    changeSet(author: "horn (generated)", id: "1790176327340-21") {
+        preConditions(onFail: 'MARK_RAN') {
+            not {
+                columnExists(tableName: "source", columnName: "last_import_file_date")
+            }
+        }
+
+        addColumn(tableName: "source") {
+            column(name: "last_import_file_date", type: "date")
+        }
+    }
+
+    changeSet(author: "horn (generated)", id: "1790176327340-66") {
+        preConditions(onFail: 'MARK_RAN') {
+            not {
+                indexExists(indexName: "tcs_owner_idx", tableName: "tippcoverage_statement")
+            }
+        }
+
+        createIndex(indexName: "tcs_owner_idx", tableName: "tippcoverage_statement") {
+            column(name: "owner_id")
+        }
+    }
 
     // New join tables for manyByCombo entries
 
@@ -1960,9 +1991,13 @@ databaseChangeLog = {
         dropForeignKeyConstraint(baseTableName: "refine_project", constraintName: "fkt70yc8y9yotrq10rakh8yi0ot")
     }
 
-    // changeSet(author: "horn (generated)", id: "1790176327340-152") {
-    //     dropUniqueConstraint(constraintName: "uk_ewy7285o9j55jgydja5ipl92a", tableName: "party")
-    // }
+    changeSet(author: "horn (generated)", id: "1790176327340-152") {
+        preConditions(onFail: 'MARK_RAN') {
+            uniqueConstraintExists(constraintName: "uk_ewy7285o9j55jgydja5ipl92a", tableName: "party")
+        }
+
+        dropUniqueConstraint(constraintName: "uk_ewy7285o9j55jgydja5ipl92a", tableName: "party")
+    }
 
     changeSet(author: "horn (generated)", id: "1790176327340-154") {
         dropTable(tableName: "classification")
@@ -2084,9 +2119,13 @@ databaseChangeLog = {
         dropColumn(columnName: "refine_project_id", tableName: "review_request")
     }
 
-    // changeSet(author: "horn (generated)", id: "1790176327340-196") {
-    //     dropColumn(columnName: "type", tableName: "source")
-    // }
+    changeSet(author: "horn (generated)", id: "1790176327340-196") {
+        preConditions(onFail: 'MARK_RAN') {
+            columnExists(columnName: "type", tableName: "source")
+        }
+
+        dropColumn(columnName: "type", tableName: "source")
+    }
 
     changeSet(author: "horn (generated)", id: "1790176327340-1") {
         dropNotNullConstraint(columnDataType: "varchar(255)", columnName: "ep_url", tableName: "web_hook_endpoint")

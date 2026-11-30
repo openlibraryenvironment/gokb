@@ -486,20 +486,6 @@ class BootStrap {
         obj
     }
 
-    def defaultBulkLoaderConfig() {
-        // BulkLoaderConfig
-        grailsApplication.config.getProperty('kbart2.mappings', Map, [:]).each { k, v ->
-            log.debug("Process ${k}");
-            def existing_cfg = BulkLoaderConfig.findByCode(k)
-            if (existing_cfg) {
-                log.debug("Got existing config");
-            } else {
-                def cfg = v as JSON
-                existing_cfg = new BulkLoaderConfig(code: k, cfg: cfg?.toString()).save(flush: true, failOnError: true)
-            }
-        }
-    }
-
     def migrateDiskFilesToDatabase() {
         log.info("Migrate Disk Files");
         def baseUploadDir = grailsApplication.config.getProperty('baseUploadDir') ?: '.'

@@ -30,9 +30,6 @@
         <dd>
           <select name="fmt">
             <option value="kbart2">KBART</option>
-            <g:each in="${grailsApplication.config.getProperty('kbart2.mappings', Map, [:])}" var="k,v">
-              <option value="${k}">${k}</option>
-            </g:each>
           </select>
         </dd>
         <dt>Package Name:</dt><dd> <input type="text" name="pkg" value="${params.pkg}"/></dd>
