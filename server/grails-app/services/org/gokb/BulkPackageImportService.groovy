@@ -547,7 +547,8 @@ class BulkPackageImportService {
                 name: item.package_name,
                 result: 'OK',
                 gokb_uuid: null,
-                errors: [:]
+                errors: [:],
+                warnings: [:]
               ]
               log.debug("Processing ${type.collection_name} ${item.package_name}")
 
@@ -806,7 +807,11 @@ class BulkPackageImportService {
                         }
                       }
                       else {
-                        pkg_result.errors.other_package_identifiers << [
+                        if (!pkg_result.warnings.other_package_identifiers) {
+                          pkg_result.warnings.other_package_identifiers = []
+                        }
+
+                        pkg_result.warnings.other_package_identifiers << [
                           [
                             message: "Unknown namespace for additional package identifier!",
                             messageCode: "import.bulk.error.ids.unknown",
