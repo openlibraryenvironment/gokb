@@ -351,7 +351,7 @@ class ESSearchService{
   }
 
   private void addDateQueries(query, errors, qpars) {
-    if (qpars.changedSince || qpars.changedBefore) {
+    if (qpars.changedSince || qpars.changedBefore || qpars.changedUntil) {
       QueryBuilder dateQuery = QueryBuilders.rangeQuery("lastUpdatedDisplay")
 
       if (qpars.sort == null) {
@@ -363,6 +363,9 @@ class ESSearchService{
       }
       if (qpars.changedBefore) {
         dateQuery.lt(qpars.changedBefore)
+      }
+      if (qpars.changedUntil) {
+        dateQuery.lte(qpars.changedUntil)
       }
       dateQuery.format("yyyy-MM-dd'T'HH:mm:ss'Z'||yyyy-MM-dd HH:mm:ss||yyyy-MM-dd")
 
