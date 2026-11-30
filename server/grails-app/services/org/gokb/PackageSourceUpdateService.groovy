@@ -693,30 +693,30 @@ class PackageSourceUpdateService {
 
     if (job) {
       job_map = [
-          uuid        : (job_uuid),
-          description : (job.description),
-          resultObject: (result as JSON).toString(),
-          type        : (job.type),
-          statusText  : (result.result),
-          ownerId     : (job.ownerId),
-          groupId     : (job.groupId),
-          startTime   : (job.startTime),
-          endTime     : (new Date()),
-          linkedItemId: (job.linkedItem?.id)
+        uuid        : (job_uuid),
+        description : (job.description),
+        resultObject: (result as JSON).toString(),
+        type        : (job.type),
+        statusText  : (result.result),
+        ownerId     : (job.ownerId),
+        groupId     : (job.groupId),
+        startTime   : (job.startTime),
+        endTime     : (new Date()),
+        linkedItemId: (job.linkedItem?.id)
       ]
     }
     else {
       job_map = [
-          uuid        : (job_uuid),
-          description : ("KBART Source ingest (${pkg.name})".toString()),
-          resultObject: (result as JSON).toString(),
-          type        : (dryRun ? RefdataCategory.lookup('Job.Type', 'KBARTSourceIngestDryRun') : RefdataCategory.lookup('Job.Type', 'KBARTSourceIngest')),
-          statusText  : (result.result),
-          ownerId     : (ownerId),
-          groupId     : (groupId),
-          startTime   : (startTime),
-          endTime     : (new Date()),
-          linkedItemId: (pkg.id)
+        uuid        : (job_uuid),
+        description : ("KBART Source ingest (${pkg.name})".toString()),
+        resultObject: (result as JSON).toString(),
+        type        : (dryRun ? RefdataCategory.lookup('Job.Type', 'KBARTSourceIngestDryRun') : RefdataCategory.lookup('Job.Type', 'KBARTSourceIngest')),
+        statusText  : (result.result),
+        ownerId     : (ownerId),
+        groupId     : (groupId),
+        startTime   : (startTime),
+        endTime     : (new Date()),
+        linkedItemId: (pkg.id)
       ]
     }
 
@@ -733,13 +733,13 @@ class PackageSourceUpdateService {
     }
 
     def info_map = [
-        uuid: job_map.uuid,
-        groupId: job_map.groupId,
-        linkedItemId: pkg.id,
-        linkedItemName: pkg.name,
-        startTime: job_map.startTime,
-        endTime: job_map.endTime,
-        messageCode: result.messageCode
+      uuid: job_map.uuid,
+      groupId: job_map.groupId,
+      linkedItemId: pkg.id,
+      linkedItemName: pkg.name,
+      startTime: job_map.startTime,
+      endTime: job_map.endTime,
+      messageCode: result.messageCode
     ]
 
     return info_map
@@ -850,7 +850,7 @@ class PackageSourceUpdateService {
         }
 
       } catch (Exception e) {
-        log.error("Fehler bei FTP-Verbindung ", e)
+          log.error("Fehler bei FTP-Verbindung ", e)
 
       }
 
