@@ -104,7 +104,7 @@ class TitleTestSpec extends AbstractAuthSpec {
     }
   }
 
-  void "test /rest/titles without token"() {
+  void "test GET /rest/titles without token"() {
     def urlPath = getUrlPath()
     when:
     HttpRequest request = HttpRequest.GET("${urlPath}/rest/titles")
@@ -134,7 +134,7 @@ class TitleTestSpec extends AbstractAuthSpec {
     resp.body().data?.size() == 2
   }
 
-  void "test /rest/titles/<id> with valid token"() {
+  void "test GET /rest/titles/<id> with valid token"() {
     def urlPath = getUrlPath()
     when:
     String accessToken = getAccessToken()
@@ -224,7 +224,7 @@ class TitleTestSpec extends AbstractAuthSpec {
       ],
       [
         date: "2010-01-01",
-        to: [JournalInstance.findByName("TestNextJournal").id]
+        to: JournalInstance.findByName("TestNextJournal").id
       ]
     ]
 

@@ -19,6 +19,7 @@ class JobResultService {
   def sessionFactory
 
   public Map fetchJobs(params, max, offset) {
+    log.debug("Fetch Jobs for ${params}")
     Map result = [:]
     boolean first = true
     KBComponent linkedItemObj
@@ -61,10 +62,10 @@ class JobResultService {
 
       if (linkedItemObj) {
         if (first) {
-          base_qry += "where "
+          base_qry += " where "
         }
         else {
-          base_qry += "and "
+          base_qry += " and "
         }
 
         base_qry += "jr.linkedItemId = :linkedItemId"
@@ -98,13 +99,74 @@ class JobResultService {
         }
         else {
           base_qry += " where "
-          first = false
         }
+
+        first = false
 
         base_qry += "jr.startTime > :date and jr.startTime < :nd"
 
         qry_pars.date = java.sql.Date.valueOf(dateFilter)
         qry_pars.nd = java.sql.Date.valueOf(dateFilter.plusDays(1))
+      }
+    }
+
+    if (params.startDate) {
+      LocalDate dateFilter
+
+      try {
+        dateFilter = LocalDate.parse(params.startDate)
+      }
+      catch (Exception e) {
+        log.debug(e)
+        result.result = 'ERROR'
+        result.message = 'Unable to parse provided startDate parameter!'
+
+        return result
+      }
+
+      if (dateFilter) {
+        if (!first) {
+          base_qry += " and "
+        }
+        else {
+          base_qry += " where "
+        }
+
+        first = false
+
+        base_qry += "jr.startTime >= :date"
+
+        qry_pars.date = java.sql.Date.valueOf(dateFilter)
+      }
+    }
+
+    if (params.untilDate) {
+      LocalDate dateFilter
+
+      try {
+        dateFilter = LocalDate.parse(params.untilDate)
+      }
+      catch (Exception e) {
+        log.debug(e)
+        result.result = 'ERROR'
+        result.message = 'Unable to parse provided untilDate parameter!'
+
+        return result
+      }
+
+      if (dateFilter) {
+        if (!first) {
+          base_qry += " and "
+        }
+        else {
+          base_qry += " where "
+        }
+
+        first = false
+
+        base_qry += "jr.startTime <= :date"
+
+        qry_pars.date = java.sql.Date.valueOf(dateFilter)
       }
     }
 
@@ -116,8 +178,9 @@ class JobResultService {
       }
       else {
         base_qry += " where "
-        first = false
       }
+
+      first = false
 
       base_qry += "type in (:jt)"
     }
@@ -125,7 +188,7 @@ class JobResultService {
       RefdataValue rdv_type = RefdataValue.get(params.long('type'))
 
       if (rdv_type) {
-        if (rdv_type.owner = RefdataCategory.lookup('Job.Type')) {
+        if (rdv_type.owner == RefdataCategory.findByLabel('Job.Type')) {
           qry_pars.jt = rdv_type
 
           if (!first) {
@@ -133,8 +196,9 @@ class JobResultService {
           }
           else {
             base_qry += " where "
-            first = false
           }
+
+          first = false
 
           base_qry += "type = :jt"
         }
@@ -155,11 +219,12 @@ class JobResultService {
       }
       else {
         base_qry += " where "
-        first = false
       }
 
+      first = false
+
       qry_pars.st = params.status
-      base_qry += " and statusText = :st"
+      base_qry += "statusText = :st"
     }
 
     if (result.result != 'ERROR') {

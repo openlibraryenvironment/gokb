@@ -9,15 +9,14 @@ import io.micronaut.http.client.*
 import org.gokb.cred.KBComponent
 import org.gokb.cred.RefdataCategory
 
-@Transactional
-class LanguagesService{
+class LanguagesService {
 
   def grailsApplication
 
   static Map languages = [:]
 
   @Transactional
-  public void initialize(){
+  public void initialize() {
     File languageFile = new File(getClass().getResource("${File.separator}languages${File.separator}languages.json").toURI())
     languages = new JsonSlurper().parse(languageFile)
 
@@ -26,7 +25,7 @@ class LanguagesService{
     }
   }
 
-  Map getLanguages(){
+  Map getLanguages() {
     if (!languages) {
       initialize()
     }
