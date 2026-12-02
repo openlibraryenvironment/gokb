@@ -845,9 +845,37 @@ class TippService {
       }
 
       log.debug("Finished title matching for ${total} Titles")
+
     } catch (Exception e) {
       log.error("Error matching package titles!", e)
       result.result = 'ERROR'
+    }
+
+    JobResult.withNewTransaction {
+      Map job_map = [
+          uuid        : (job.uuid),
+          description : (job.description),
+          resultObject: (result as JSON).toString(),
+          type        : (job.type),
+          statusText  : (result.result),
+          ownerId     : (job.ownerId ?: parentJob?.ownerId ?: null),
+          groupId     : (job.groupId ?: parentJob?.groupId ?: null),
+          startTime   : (job.startTime),
+          endTime     : (job.endTime),
+          linkedItemId: (job.linkedItem?.id)
+      ]
+
+      JobResult result_object = JobResult.findByUuid(job.uuid)
+
+      if (!result_object) {
+        new JobResult(job_map).save(flush: true, failOnError: true)
+      }
+      else {
+        job_map.each { k, v ->
+          result_object[k] = v
+          result_object.save(flush: true)
+        }
+      }
     }
 
     result
