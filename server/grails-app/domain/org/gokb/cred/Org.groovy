@@ -39,6 +39,7 @@ class Org extends KBComponent {
   Date importInfoLastUpdated
   RefdataValue kbartScope
   RefdataValue kbartPublicationType
+  Boolean kbartRetryAfterAccessDenied = false
   Org parent
   Org successor
 
@@ -111,7 +112,9 @@ class Org extends KBComponent {
   }
 
   static jsonMapping = [
-    'ignore'       : [],
+    'ignore'       : [
+      'kbartRetryAfterAccessDenied'
+    ],
     'es'           : [],
     'defaultLinks' : [],
     'defaultEmbeds': [
