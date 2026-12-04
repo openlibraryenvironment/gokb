@@ -15,6 +15,7 @@ import org.apache.http.util.EntityUtils
 import org.apache.http.client.methods.HttpGet
 import org.apache.http.client.methods.HttpHead
 import org.apache.http.client.config.RequestConfig
+import org.apache.http.client.protocol.HttpClientContext
 import org.apache.http.impl.client.CloseableHttpClient
 import org.apache.http.impl.client.HttpClientBuilder
 import org.apache.http.impl.client.HttpClients
@@ -588,9 +589,12 @@ class PackageSourceUpdateService {
         }
       })
 
+      HttpClientContext context = HttpClientContext.create()
+
       httpClient.execute(httpGet, classicHttpResponse -> {
         int code = classicHttpResponse.getStatusLine().getStatusCode()
 
+        String finalUrl = context.getRedirectLocations().isEmpty() ? httpGet.getURI().toString() : context.getRedirectLocations().get(context.getRedirectLocations().size() - 1).toString()
         String file_name = classicHttpResponse.containsHeader('Content-Disposition') ? classicHttpResponse.getFirstHeader('Content-Disposition').getValue() : null
 
         if (file_name?.contains('filename=')) {
@@ -608,11 +612,11 @@ class PackageSourceUpdateService {
           result.status = code
           return result
         }
-        else if (!file_name && result.content_mime_type?.startsWith('text/plain')) {
-          file_name = src_url.toString().split('/')[src_url.toString().split('/').size() - 1]
+        else if (!file_name && (result.content_mime_type?.startsWith('text/plain') || result.content_mime_type?.startsWith('application/octet-stream'))) {
+          file_name = finalUrl.toString().split('/')[finalUrl.toString().split('/').size() - 1]
         }
         else if (!file_name && result.content_mime_type?.startsWith('text/html')) {
-          log.warn("Got HTML result at KBART URL ${src_url}!")
+          log.warn("Got HTML result at KBART URL ${finalUrl}!")
           result.accessError = true
           return result
         }
@@ -664,7 +668,7 @@ class PackageSourceUpdateService {
             result.mimeTypeError = true
           }
         }
-      })
+      }, context)
     }
     catch (Exception e) {
       result.connectError = true
