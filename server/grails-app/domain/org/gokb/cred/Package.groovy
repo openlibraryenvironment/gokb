@@ -113,7 +113,7 @@ class Package extends KBComponent {
     descriptionURL(nullable: true, blank: true)
     startYear(validator: { val, obj ->
       if (val) {
-        if (val < 1700 || val > 9999) {
+        if (val < 1600 || val > 9999) {
           return ['package.yearRange']
         }
         else if (obj.hasChanged('startYear') && !obj.hasChanged('endYear') && obj.endYear && obj.endYear < val) {
@@ -126,7 +126,7 @@ class Package extends KBComponent {
         if (!obj.startYear) {
           return ['package.endYear.missingStartYear']
         }
-        if (val < 1700 || val > 9999) {
+        if (val < 1600 || val > 9999) {
           return ['package.yearRange']
         }
         else if ((obj.hasChanged('endYear') || !obj.hasChanged('startYear')) && obj.startYear > val) {
@@ -700,16 +700,19 @@ class Package extends KBComponent {
 
     String idJsonKey = 'ids'
     def ids_list = packageHeaderDTO[idJsonKey]
+
     if (!ids_list) {
       idJsonKey = 'identifiers'
       ids_list = packageHeaderDTO[idJsonKey]
     }
+
     if (ids_list) {
       def id_errors = Identifier.validateDTOs(ids_list, locale)
       if (id_errors.size() > 0) {
         result.errors.put(idJsonKey, id_errors)
       }
     }
+
     if (result.valid) {
       def status_deleted = RefdataCategory.lookup('KBComponent.Status', 'Deleted')
       def pkg_normname = GOKbTextUtils.cleanTitleString(packageHeaderDTO.name)
@@ -755,9 +758,9 @@ class Package extends KBComponent {
 
             if (var_pkg) {
               log.debug("Found existing package name for variantName ${vname}")
+              result.match = true
             }
             else {
-
               def variant_normname = GOKbTextUtils.normaliseString(vname)
               def variant_candidates = Package.executeQuery("select distinct p from Package as p join p.variantNames as v where v.normVariantName = :nvn and p.status <> :sd ", [nvn: variant_normname, sd: status_deleted])
 

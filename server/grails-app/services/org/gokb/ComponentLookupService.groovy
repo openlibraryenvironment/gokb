@@ -126,14 +126,14 @@ class ComponentLookupService {
   }
 
   @Synchronized
-  static def lookupOrCreateCanonicalIdentifier(String ns, String value, boolean ns_create = true) {
+  static def lookupOrCreateCanonicalIdentifier(String ns, String value, boolean ns_create = false) {
     return findOrCreateId(ns, value, ns_create)
   }
 
-  private static def findOrCreateId(String ns, String value, boolean ns_create = true) {
+  private static Identifier findOrCreateId(String ns, String value, boolean ns_create = false) {
     log.debug("lookupOrCreateCanonicalIdentifier(${ns},${value})");
-    def namespace = null
-    def identifier = null
+    IdentifierNamespace namespace = null
+    Identifier identifier = null
     def namespaces = IdentifierNamespace.findAllByValueIlike(ns)
 
     switch ( namespaces.size() ) {
@@ -989,7 +989,12 @@ class ComponentLookupService {
 
     if (!curated_component) {
       String component_classname = component.class.getSimpleName()
-      String central_group_name = grailsApplication.config.getProperty("gokb.centralGroups[$component_classname]")
+      Map centralGroups = grailsApplication.config.getProperty("gokb.centralGroups", Map)
+      String central_group_name = centralGroups[component_classname]
+
+      // log.debug("findCuratoryGroupOfInterest :: Central groups: ${grailsApplication.config.getProperty("gokb.centralGroups", Map)}")
+
+      // log.debug("findCuratoryGroupOfInterest :: Central group for $component_classname : $central_group_name ..")
 
       if (activeCuratoryGroup?.superordinatedGroup && component_classname in ['JournalInstance', 'BookInstance', 'DatabaseInstance', 'OtherInstance']) {
         return activeCuratoryGroup.superordinatedGroup
@@ -1030,5 +1035,19 @@ class ComponentLookupService {
     }
 
     return null
+  }
+
+  public boolean isUserCurator(KBComponent obj, User user) {
+    boolean isCurator = true
+
+    if (KBComponent.has(obj, 'curatoryGroups')) {
+      if (obj.curatoryGroups.size() > 0) {
+        if (!user.curatoryGroups?.id.intersect(obj.curatoryGroups.id)) {
+          isCurator = false
+        }
+      }
+    }
+
+    return isCurator
   }
 }
