@@ -594,7 +594,7 @@ class PackageSourceUpdateService {
       httpClient.execute(httpGet, classicHttpResponse -> {
         int code = classicHttpResponse.getStatusLine().getStatusCode()
 
-        String finalUrl = context.getRedirectLocations().isEmpty() ? httpGet.getURI().toString() : context.getRedirectLocations().get(context.getRedirectLocations().size() - 1).toString()
+        String finalUrl = (!context.getRedirectLocations() || context.getRedirectLocations()?.isEmpty()) ? httpGet.getURI().toString() : context.getRedirectLocations().get(context.getRedirectLocations().size() - 1).toString()
         String file_name = classicHttpResponse.containsHeader('Content-Disposition') ? classicHttpResponse.getFirstHeader('Content-Disposition').getValue() : null
 
         if (file_name?.contains('filename=')) {
