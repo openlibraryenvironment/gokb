@@ -86,7 +86,7 @@ dependencies {
     implementation "org.hibernate:hibernate-core:5.6.15.Final"
     implementation 'org.hibernate:hibernate-ehcache:5.6.15.Final'
     implementation "org.grails.plugins:gsp"
-    implementation "org.grails.plugins:mail:4.0.0"
+    implementation "org.grails.plugins:mail:4.0.2"
     implementation ('org.grails.plugins:database-migration:4.2.1')
 
     implementation 'org.grails.plugins:grails-melody-plugin:1.80.0'
@@ -103,27 +103,29 @@ dependencies {
     implementation 'org.grails.plugins:spring-security-rest:5.0.1'
     implementation 'commons-fileupload:commons-fileupload:1.6.0'
 
-    implementation 'commons-io:commons-io:2.21.0'
+    implementation 'commons-io:commons-io:2.22.0'
     implementation 'org.apache.commons:commons-compress:1.28.0'
-    implementation 'commons-validator:commons-validator:1.10.1'
+    implementation 'commons-validator:commons-validator:1.11.0'
     implementation 'com.opencsv:opencsv:5.12.0'
-    implementation 'com.github.ladutsko:isbn-core:2.0.1'
-    implementation 'joda-time:joda-time:2.14.0'
-    implementation 'org.opensearch:opensearch:2.19.1'
-    implementation 'org.opensearch.client:opensearch-rest-high-level-client:2.19.1'
-    implementation 'com.fasterxml.jackson.core:jackson-core:2.19.0'
+    implementation 'com.github.ladutsko:isbn-core:2.1.0'
+    implementation 'joda-time:joda-time:2.15.1'
+    implementation 'org.opensearch:opensearch:2.19.8'
+    implementation 'org.opensearch.client:opensearch-rest-high-level-client:2.19.8'
+    implementation 'com.fasterxml.jackson.core:jackson-core:2.23.0'
     implementation 'org.locationtech.spatial4j:spatial4j:0.8'
-    implementation 'org.slf4j:log4j-over-slf4j:2.0.17'
+    implementation 'org.slf4j:log4j-over-slf4j:2.0.20'
     implementation 'org.apache.tika:tika-core:3.2.3'
     implementation 'dk.glasius:external-config:4.0.0'
 
-    implementation 'commons-net:commons-net:3.12.0'
+    implementation 'ch.qos.logback:logback-core:1.2.13'
+
+    implementation 'commons-net:commons-net:3.13.0'
     implementation 'org.apache.httpcomponents:httpclient:4.5.14'
 
-    implementation "io.micronaut:micronaut-http-client"
+    implementation "io.micronaut:micronaut-http-client:3.10.19"
     // implementation 'io.micronaut.xml:micronaut-jackson-xml:4.4.0'
-    implementation 'com.github.albfernandez:juniversalchardet:2.5.0'
-    implementation 'org.postgresql:postgresql:42.7.8'
+    implementation 'com.github.albfernandez:juniversalchardet:2.5.2'
+    implementation 'org.postgresql:postgresql:42.7.15'
     runtimeOnly "com.h2database:h2"
     runtimeOnly "org.apache.tomcat:tomcat-jdbc"
 
