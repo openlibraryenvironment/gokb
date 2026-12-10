@@ -36,7 +36,7 @@ class WebHookEndpoint {
     })
     url(validator: {val, obj ->
       if(val) {
-        if(!val.startsWith("ftp://") && !val.startsWith("http://") && !val.startsWith("https://")){
+        if(!val.startsWith("ftp://") && !val.startsWith("http://") && !val.startsWith("https://") && !val.startsWith("sftp://")){
           return ['webEndpointUrl.missingProtocol']
         }
       }

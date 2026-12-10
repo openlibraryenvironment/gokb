@@ -130,6 +130,9 @@ dependencies {
     // implementation 'io.micronaut.xml:micronaut-jackson-xml:4.4.0'
     implementation 'com.github.albfernandez:juniversalchardet:2.5.0'
     implementation 'org.postgresql:postgresql:42.7.8'
+
+    implementation 'com.hierynomus:sshj:0.41.2'
+
     runtimeOnly "com.h2database:h2"
     runtimeOnly "org.apache.tomcat:tomcat-jdbc"
 

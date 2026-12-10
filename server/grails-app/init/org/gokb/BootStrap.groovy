@@ -1129,6 +1129,7 @@ class BootStrap {
         RefdataCategory.lookupOrCreate('Source.DataSupplyMethod', 'eMail').save(flush: true, failOnError: true)
         RefdataCategory.lookupOrCreate('Source.DataSupplyMethod', 'HTTP Url').save(flush: true, failOnError: true)
         RefdataCategory.lookupOrCreate('Source.DataSupplyMethod', 'FTP').save(flush: true, failOnError: true)
+        RefdataCategory.lookupOrCreate('Source.DataSupplyMethod', 'SFTP').save(flush: true, failOnError: true)
         RefdataCategory.lookupOrCreate('Source.DataSupplyMethod', 'Other').save(flush: true, failOnError: true)
 
         RefdataCategory.lookupOrCreate('Source.DataFormat', 'KBART').save(flush: true, failOnError: true)
@@ -1142,6 +1143,7 @@ class BootStrap {
 
         RefdataCategory.lookupOrCreate('Source.TransferMethod', 'HTTP').save(flush: true, failOnError: true)
         RefdataCategory.lookupOrCreate('Source.TransferMethod', 'FTP').save(flush: true, failOnError: true)
+        RefdataCategory.lookupOrCreate('Source.TransferMethod', 'SFTP').save(flush: true, failOnError: true)
 
         RefdataCategory.lookupOrCreate('BulkImportListConfig.Frequency', 'Daily', '001').save(flush: true, failOnError: true)
         RefdataCategory.lookupOrCreate('BulkImportListConfig.Frequency', 'Weekly', '007').save(flush: true, failOnError: true)
@@ -1241,6 +1243,7 @@ class BootStrap {
         RefdataCategory.lookupOrCreate('Org.PreferredSupplyMethod', 'FTP').save(flush: true, failOnError: true)
         RefdataCategory.lookupOrCreate('Org.PreferredSupplyMethod', 'HTTPSAuth').save(flush: true, failOnError: true)
         RefdataCategory.lookupOrCreate('Org.PreferredSupplyMethod', 'HTTPSNoAuth').save(flush: true, failOnError: true)
+        RefdataCategory.lookupOrCreate('Org.PreferredSupplyMethod', 'SFTP').save(flush: true, failOnError: true)
 
         RefdataCategory.lookupOrCreate('Org.KbartUpdateCycle', 'Daily', '001').save(flush: true, failOnError: true)
         RefdataCategory.lookupOrCreate('Org.KbartUpdateCycle', 'Weekly', '007').save(flush: true, failOnError: true)

@@ -15,6 +15,7 @@ class WebEndpointService {
     Map result = [:]
     int max = params.limit ? params.long('limit') : 10
     int offset = params.offset ? params.long('offset') : 0
+    List<String> allowedMethods = Arrays.asList(new String[]{"ftp", "ftps", "sftp", "http", "https"})
 
     List webEndpoints = []
     String query = 'select whe from WebHookEndpoint whe '
@@ -23,10 +24,11 @@ class WebEndpointService {
     Map queryParams = [:]
 
 
-    if (params['method']) {
+    if (params['method'] && allowedMethods.contains(params['method'].toString().trim().toLowerCase())) {
       query += whereClause
       countQuery += whereClause
-      queryParams['method'] = params['method'].toString().trim().toLowerCase().equals("ftp") ? 'ftp%' : 'http%'
+      queryParams['method'] = params['method'].toString().trim().toLowerCase().concat("%")
+      //queryParams['method'] = params['method'].toString().trim().toLowerCase().equals("ftp") ? 'ftp%' : 'http%'
     }
 
     webEndpoints = WebHookEndpoint.executeQuery(query, queryParams, [max: max, offset: offset, readOnly: true])
@@ -43,7 +45,8 @@ class WebEndpointService {
       total: count
     ]
 
-    result = componentLookupService.generateLinks(result, WebHookEndpoint, null, params, max, offset, count)
+    componentLookupService.generateLinks(result, WebHookEndpoint, null, params, max, offset, count)
+    // result = componentLookupService.generateLinks(result, WebHookEndpoint, null, params, max, offset, count)
 
     return result
   }
