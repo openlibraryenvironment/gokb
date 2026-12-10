@@ -270,7 +270,7 @@ class CuratoryGroupsController {
           total: hqlTotal
         ]
 
-        result = componentLookupService.generateLinks(result, ReviewRequest, "/curatoryGroups/${params.id}/reviews", params, max, offset, hqlTotal)
+        componentLookupService.generateLinks(result, ReviewRequest, "/curatoryGroups/${params.id}/reviews", params, max, offset, hqlTotal)
 
         rrResult.each { rr ->
           Map rrObj = restMappingService.mapObjectToJson(rr, params, user)

@@ -43,7 +43,7 @@ class WebEndpointService {
       total: count
     ]
 
-    result = componentLookupService.generateLinks(result, WebHookEndpoint, null, params, max, offset, count)
+    componentLookupService.generateLinks(result, WebHookEndpoint, null, params, max, offset, count)
 
     return result
   }
