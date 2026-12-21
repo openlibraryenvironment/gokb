@@ -10,22 +10,14 @@ grails.plugin.springsecurity.ui.forgotPassword.emailFrom = "GOKB<no-reply@gokb.o
 grails.mime.file.extensions=false
 grails.plugin.springsecurity.ui.register.postRegisterUrl = '/public/index'
 
-grails {
-    plugin {
-        auditLog {
-            auditDomainClassName = "org.gokb.cred.AuditLogEvent"
-            logFullClassName = false
-        }
-    }
-}
 
 grails.plugin.springsecurity.filterChain.chainMap = [
   [pattern: '/login/auth',              filters: 'none'],
   [pattern: '/assets/**',               filters: 'none'],
-  [pattern: '/**/js/**',                filters: 'none'],
-  [pattern: '/**/css/**',               filters: 'none'],
-  [pattern: '/**/images/**',            filters: 'none'],
-  [pattern: '/**/favicon.ico',          filters: 'none'],
+  [pattern: '/js/**',                   filters: 'none'],
+  [pattern: '/css/**',                  filters: 'none'],
+  [pattern: '/images/**',               filters: 'none'],
+  [pattern: '/favicon.ico',             filters: 'none'],
   [pattern: '/error',                   filters: 'none'],
   [pattern: '/ajaxSupport/**',          filters: 'JOINED_FILTERS,-exceptionTranslationFilter'],
   [pattern: '/bulkImport/**',           filters: 'JOINED_FILTERS,-exceptionTranslationFilter'],
@@ -68,10 +60,10 @@ grails.plugin.springsecurity.controllerAnnotations.staticRules = [
   [pattern: '/globalSearch/**',               access: ["hasAnyRole('ROLE_ADMIN', 'ROLE_POWERUSER') and isFullyAuthenticated()"]],
   [pattern: '/home/**',                       access: ["hasAnyRole('ROLE_ADMIN', 'ROLE_POWERUSER') and isFullyAuthenticated()"]],
   [pattern: '/assets/**',                     access: ['permitAll']],
-  [pattern: '/**/js/**',                      access: ['permitAll']],
-  [pattern: '/**/css/**',                     access: ['permitAll']],
-  [pattern: '/**/images/**',                  access: ['permitAll']],
-  [pattern: '/**/favicon.ico',                access: ['permitAll']],
+  [pattern: '/js/**',                         access: ['permitAll']],
+  [pattern: '/css/**',                        access: ['permitAll']],
+  [pattern: '/images/**',                     access: ['permitAll']],
+  [pattern: '/favicon.ico',                   access: ['permitAll']],
   [pattern: '/api/find',                      access: ['permitAll']],
   [pattern: '/api/scroll',                    access: ['permitAll']],
   [pattern: '/api/suggest',                   access: ['permitAll']],
