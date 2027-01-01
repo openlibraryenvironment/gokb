@@ -429,7 +429,7 @@ class RestMappingService {
           }
 
           if (!cat) {
-            def catParts = catName.split('.')
+            def catParts = catName.split('\\.')
 
             if (catParts.size() == 2) {
               cat = RefdataCategory.findByDesc(catParts[1])
